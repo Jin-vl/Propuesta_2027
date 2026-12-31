@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres volver a ser mi novia?</title>
+  <style>
+    /* Paleta en tonos pastel románticos (rosa, lavanda y malva suave) para mi historia con Nicole a distancia desde febrero o marzo */
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #fce8f3;
+      --bg-3: #efe5fb;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --primary: #f2a2bc;
+      --primary-dark: #c97c9b;
+      --accent: #d8b4e2;
+      --text: #6e5062;
+      --muted: #9b7a8e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Lluvia suave de perritos que cruzan la pantalla como nosotros cruzamos la distancia por Nicole */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(242, 162, 188, 0.42);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      85% { opacity: 0.8; }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Carta romántica para Nicole donde viven nuestros recuerdos, nuestras partidas y la pregunta */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      padding: 40px 28px 34px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(216, 180, 226, 0.30);
+      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(242, 162, 188, 0.22);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .icon-pulse {
+      font-size: 2.2rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+
+    /* Latido constante que recuerda la emoción de cada uno de nuestros encuentros con Nicole */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.75rem, 5vw, 2.3rem);
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .message {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Motivos de nuestra historia con Nicole: la distancia, el juego y las ganas de seguir juntos */
+    .reasons {
+      list-style: none;
+      text-align: left;
+      background: rgba(252, 232, 243, 0.65);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .reasons li {
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 54px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #5b3b4e;
+      box-shadow: 0 10px 24px rgba(216, 180, 226, 0.45);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 14px 28px rgba(242, 162, 188, 0.5);
+    }
+
+    .btn-no {
+      background: #f5ebf7;
+      color: var(--muted);
+      position: relative;
+    }
+
+    /* Celebración para brindar por nuestro inicio oficial con Nicole y el próximo año juntos */
+    .success {
+      display: none;
+      animation: popIn 0.6s ease;
+    }
+
+    .success.active {
+      display: block;
+    }
+
+    .proposal.hidden {
+      display: none;
+    }
+
+    .date-pill {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(216, 180, 226, 0.25);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 32px 20px 28px; }
+      .buttons { flex-direction: column; gap: 10px; }
+      button { width: 100%; max-width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- Escena de la propuesta para Nicole: nuestra historia a distancia desde febrero o marzo -->
+    <section class="proposal" id="proposalSection">
+      <span class="badge">Mi mejor año contigo y renovación de votos </span>
+      <div class="icon-pulse" aria-hidden="true">💖</div>
+      <h1>¿Te gustaria seguir siendo mi novia?</h1>
+      <p class="message">
+        Amor, la distancia nunca pudo con nosotros. Empezamos siendo
+        compañeros de juego entre risas y partidas, confirmé que lo mejor de mi año eres tú. Quiero que sigamos juntos este próximo año
+        y en cada nivel que nos toque vivir. Eres tu mi razón de seguir y mi motivación a ser mejor.
+      </p>
+
+      <ul class="reasons">
+        <li><span>🎮</span><span>Mi compañera de juego favorita, dentro y fuera de la pantalla.</span></li>
+        <li><span>💞</span><span>Quiero seguir junto a ti para crecer y seguir sumando capítulos.</span></li>
+      </ul>
+
+      <div class="buttons" id="buttonsArea">
+        <button class="btn-yes" id="yesBtn">¡Sí, quiero! 💕</button>
+        <button class="btn-no" id="noBtn">Déjame pensarlo</button>
+      </div>
+    </section>
+
+    <!-- Respuesta de felicidad de Nicole: el comienzo oficial de nuestro próximo año juntos -->
+    <section class="success" id="successSection">
+      <div class="icon-pulse" aria-hidden="true">🥰</div>
+      <h1>¡Te amo Amor!</h1>
+      <p class="message">
+        Gracias por aceptar. De aquellas partidas a distancia desde inicios de año
+        hasta las futuras salidas que podamos tener, quiero que sigas siendo mi duo en esta vida y en todo momento,
+        lo quiero todo contigo este año y todos los que vengan. 
+        Recuerda que siempre estare contigo en las buenas y en las malas, estoy feliz de tenerte en mi vida, a pesar de aquellos momentos complicados de cada uno seguimos aqui. 
+        TE AMO 💞
+      </p>
+      <div class="date-pill" id="todayPill"></div>
+    </section>
+  </main>
+
+  <script>
+    // Perritos que suben despacio, recordando todo lo recorrido con Nicole desde febrero o marzo
+    const heartsBg = document.getElementById('heartsBg');
+    const puppySymbols = ['🐶', '🐕', '🐩', '🦮', '🐾'];
+
+    function createFloatingHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart-float';
+      heart.textContent = puppySymbols[Math.floor(Math.random() * puppySymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (16 + Math.random() * 18) + 'px';
+      heart.style.animationDuration = (7 + Math.random() * 7) + 's';
+      heart.style.animationDelay = Math.random() * 4 + 's';
+      heartsBg.appendChild(heart);
+      setTimeout(() => heart.remove(), 18000);
+    }
+
+    for (let i = 0; i < 18; i++) createFloatingHeart();
+    setInterval(createFloatingHeart, 900);
+
+    // El botón "Déjame pensarlo" bromea como en nuestras partidas hasta que Nicole elija el "Sí"
+    const noBtn = document.getElementById('noBtn');
+    const noPhrases = [
+      '¿Segura? 🥺',
+      'Piénsalo otra vez ✨',
+      'Prometo muchos abrazos',
+      'El botón correcto es el rosa 😉',
+      '¡Vamos, di que sí! 💕'
+    ];
+    let noCount = 0;
+
+    function nextNoPhrase() {
+      noCount++;
+      noBtn.textContent = noPhrases[noCount % noPhrases.length];
+      const maxX = Math.min(window.innerWidth * 0.25, 110);
+      const maxY = 48;
+      const x = (Math.random() * 2 - 1) * maxX;
+      const y = (Math.random() * 2 - 1) * maxY;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener('mouseenter', nextNoPhrase);
+    noBtn.addEventListener('click', nextNoPhrase);
+
+    // Festejo con confeti en tonos pastel para marcar el inicio oficial con Nicole y nuestro deseo de seguir juntos el próximo año
+    const yesBtn = document.getElementById('yesBtn');
+    const proposalSection = document.getElementById('proposalSection');
+    const successSection = document.getElementById('successSection');
+    const todayPill = document.getElementById('todayPill');
+
+    function launchConfetti() {
+      const colors = ['#f7b7c8', '#d8b4e2', '#b8e0f6', '#fde4b3', '#c8f0e0'];
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.width = (6 + Math.random() * 8) + 'px';
+        piece.style.height = (6 + Math.random() * 8) + 'px';
+        piece.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5200);
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      proposalSection.classList.add('hidden');
+      successSection.classList.add('active');
+      const now = new Date();
+      const formatted = now.toLocaleDateString('es-ES', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      todayPill.textContent = `Nuestro inicio oficial: ${formatted} 💞`;
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
